@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Story Lab by Chidinma Durueke. Spin the brand idea wheel and turn something you lived into a story worth telling.">
+<title>The Story Lab | Chidinma Durueke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1e1d21; --cream:#f5f8ec; --paper:#fffef6; --lilac:#e3b9fc;
+  --lime:#deeb56; --orange:#fc783f; --pink:#ff9fb2; --blue:#4d7cfe;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --mono:"DM Mono",monospace;
+}
+* {box-sizing:border-box}
+body {margin:0;background:radial-gradient(#1e1d2125 1px,transparent 1px) 0 0/18px 18px,var(--cream);color:var(--ink);font:400 17px/1.5 "Figtree",system-ui,sans-serif}
+[hidden] {display:none!important}
+:focus-visible {outline:3px solid var(--blue);outline-offset:4px}
+.wrap {width:min(1120px,calc(100% - 36px));margin-inline:auto}
+.site-head {border-bottom:3px solid var(--ink);background:var(--paper)}
+.site-head .wrap {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-block:13px}
+.wordmark {font:800 22px/1 var(--display)}
+a {color:inherit;text-underline-offset:4px}
+.hero {padding-block:clamp(40px,7vw,88px) clamp(28px,4vw,48px)}
+h1,h2,p {margin:0}
+h1 {font:800 clamp(46px,9vw,110px)/.98 var(--display);letter-spacing:-.055em}
+h1 em {font-style:normal;background:var(--lilac);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-inline:.08em}
+.hero p {max-width:52ch;margin-top:20px;font-size:clamp(18px,2.2vw,23px)}
+.lab {background:var(--paper);border:3px solid;border-radius:30px;box-shadow:8px 8px 0;padding:clamp(16px,4vw,42px)}
+fieldset {min-width:0;margin:0 0 22px;padding:12px 16px 16px;border:2px dashed;border-radius:18px;background:var(--cream)}
+legend,.eyebrow {font:500 13px/1.4 var(--mono)}
+legend {padding-inline:6px}
+.choices,.actions {display:flex;flex-wrap:wrap;gap:10px}
+.choice {position:relative;display:inline-flex}
+.choice input {position:absolute;inline-size:1px;block-size:1px;opacity:0}
+.choice span,button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);box-shadow:2px 2px 0 var(--ink);color:var(--ink);font:800 15px/1.2 "Figtree",system-ui,sans-serif;cursor:pointer}
+.choice input:checked + span {background:var(--accent,var(--pink))}
+.choice input:focus-visible + span {outline:3px solid var(--blue);outline-offset:3px}
+button:hover:enabled {background:var(--lilac)}
+.custom {display:block;margin-top:14px}
+textarea,input[type=text] {width:100%;font:inherit;color:inherit;border:2px solid;border-radius:12px;background:var(--paper);padding:9px 12px}
+.custom input {display:block;max-width:52ch;margin-top:5px}
+.stage {display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,58px);align-items:center;margin-top:32px}
+.wheel {position:relative;width:min(100% - 12px,370px);aspect-ratio:1;margin-inline:auto;filter:drop-shadow(5px 6px 0 var(--ink))}
+.wheel svg {display:block;width:100%;height:100%;transition:transform 1.45s cubic-bezier(.17,.84,.22,1)}
+.pointer {position:absolute;z-index:1;left:50%;top:-9px;transform:translateX(-50%);width:30px;height:34px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pointer::after {content:"";position:absolute;inset:4px 6px 10px;background:var(--orange);clip-path:inherit}
+.spin {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border:4px solid;padding:0;background:var(--lime);font:800 clamp(16px,3vw,25px)/1 var(--display)}
+.spin[aria-disabled="true"] {cursor:wait}
+.result {min-width:0;border:3px solid;border-radius:22px;background:var(--cream);box-shadow:5px 5px 0;padding:clamp(15px,3vw,28px)}
+.result h2,.outline h2 {font:800 clamp(24px,3vw,34px)/1.1 var(--display);margin-bottom:10px}
+.lens {display:inline-block;background:var(--lilac);padding:5px 11px;border:2px solid;border-radius:10px;box-shadow:3px 3px 0}
+.result p + p {margin-top:8px}
+#result-moment {overflow-wrap:anywhere}
+#question {font:700 clamp(19px,2.1vw,24px)/1.3 var(--display)}
+.format {font:500 12px/1.4 var(--mono)}
+.notes {margin-top:16px;display:grid;gap:10px}
+.notes label {display:grid;gap:4px;font-weight:700}
+textarea {resize:vertical;min-height:60px;font-weight:400}
+.actions {align-items:center;margin-top:14px}
+.primary {background:var(--lime)}
+.help,#status {font-size:14px}
+.help {margin-top:12px}
+.outline {margin-top:28px;padding:clamp(14px,3vw,24px);border:2px solid;border-radius:18px;background:var(--lilac)}
+#outline-text {display:block;min-height:230px;margin-top:14px}
+#hooks {margin:16px 0 0}
+#hook-options {display:grid;gap:10px;margin-top:12px}
+#hook-options label span {white-space:pre-line}
+#hook-options label {display:flex;align-items:baseline;gap:8px;overflow-wrap:anywhere}
+.notes .help {font-weight:400}
+.weekly {background:var(--cream)}
+.plan-item {margin-top:16px;padding:14px;border:2px solid;border-radius:14px;background:var(--paper);overflow-wrap:anywhere}
+.plan-item h3 {margin:0;font:800 20px/1.15 var(--display)}
+.plan-item details,.plan-item textarea {margin-top:6px}
+.plan-item summary {cursor:pointer}
+.plan-item pre {font:inherit;white-space:pre-wrap}
+.plan-item textarea {display:block}
+.plan-item select {font:inherit;color:inherit;background:var(--paper);border:2px solid;border-radius:8px;padding:6px}
+#copy-fallback {margin-top:12px;min-height:150px}
+.sample {margin-top:28px;border:2px solid;border-radius:18px;background:var(--lilac)}
+.sample summary {padding:12px 16px;font-weight:800;cursor:pointer}
+.sample[open] summary {border-bottom:2px solid}
+.sample-body {padding:clamp(14px,3vw,22px)}
+.sample-body h2 {font:800 24px/1.1 var(--display);margin-block:18px 8px}
+.sample-body dl {margin:0}
+.sample-body dt {font-weight:800;margin-top:10px}
+.sample-body dd {margin:0}
+.sample-outline {padding:14px 16px;border:2px solid;border-radius:12px;background:var(--paper)}
+.sample-outline p + p {margin-top:8px}
+footer {padding-block:34px 26px;font-size:14px}
+@media(max-width:700px) {
+  .stage {grid-template-columns:minmax(0,1fr)}
+  .wheel {width:min(100% - 16px,295px)}
+  .lab {box-shadow:5px 5px 0}
+}
+@media(prefers-reduced-motion:reduce) {.wheel svg {transition:none}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap"><span class="wordmark">TSL · The Story Lab</span><a href="https://portfolio.chidinmadurueke.org/" target="_blank" rel="noopener" aria-label="Chidinma Durueke’s portfolio (opens in a new tab)">Chidinma Durueke’s portfolio ↗</a></div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Spin a <em>story</em> out of it.</h1>
+    <p>Find stories in moments you might otherwise overlook. Pick a topic and a real moment, then spin the wheel to find an angle worth writing about.</p>
+  </div>
+  <noscript><p>Enable JavaScript to use the story wheel.</p></noscript>
+  <section class="lab" aria-label="Brand idea wheel">
+    <fieldset>
+      <legend>1 · Choose a starting topic</legend>
+      <div class="choices" id="pillars">
+        <label class="choice" style="--accent:var(--lilac)"><input type="radio" name="pillar" value="career" checked><span>Tech / Cybersecurity</span></label>
+        <label class="choice" style="--accent:var(--lime)"><input type="radio" name="pillar" value="systems"><span>Systems / AI Automation</span></label>
+        <label class="choice" style="--accent:var(--orange)"><input type="radio" name="pillar" value="marketing"><span>Marketing / Content</span></label>
+        <label class="choice" style="--accent:var(--pink)"><input type="radio" name="pillar" value="personal"><span>Personal Life / Motherhood</span></label>
+        <label class="choice" style="--accent:var(--lilac)"><input type="radio" name="pillar" value="remote"><span>Remote Work</span></label>
+        <label class="choice" style="--accent:var(--lime)"><input type="radio" name="pillar" value="finance"><span>Personal Finance</span></label>
+        <label class="choice" style="--accent:var(--orange)"><input type="radio" name="pillar" value="food"><span>Food &amp; Recipes</span></label>
+        <label class="choice"><input type="radio" name="pillar" value="custom"><span>Use your own topic or pillar</span></label>
+      </div>
+      <label class="custom" id="custom-pillar-field" for="custom-pillar" hidden>Your topic or content pillar
+        <input id="custom-pillar" type="text" maxlength="80" placeholder="e.g. parenting, fitness, or freelance design" required>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>2 · Pick a real moment</legend>
+      <div class="choices" id="moments"></div>
+      <label class="custom" for="own-moment">Or describe your moment
+        <input id="own-moment" type="text" maxlength="140" placeholder="e.g. the day I retired a spreadsheet">
+      </label>
+    </fieldset>
+    <div class="stage">
+      <div class="wheel">
+        <div class="pointer" aria-hidden="true"></div>
+        <svg id="wheel-art" viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <button class="spin" id="spin" type="button" aria-label="Spin for a story lens">Spin</button>
+      </div>
+      <div class="result">
+        <div id="story-angle" aria-live="polite" aria-atomic="true">
+          <h2 id="lens-name">3 · Spin for a story lens</h2>
+          <p id="result-moment" hidden></p>
+          <p id="question">The wheel gives you a question and a format for the moment you picked.</p>
+          <p class="format" id="format" hidden></p>
+        </div>
+        <form id="notes" class="notes" hidden>
+          <label for="scene">What happened?
+            <textarea id="scene" rows="2" maxlength="650" placeholder="Put us in the scene. What did you notice?" required></textarea>
+          </label>
+          <label for="choice">What did you do and why?
+            <textarea id="choice" rows="2" maxlength="650" placeholder="Name the decision or turning point."></textarea>
+          </label>
+          <label for="lesson">What did you learn?
+            <textarea id="lesson" rows="2" maxlength="650" placeholder="Say what changed or what you would do next time."></textarea>
+          </label>
+          <label for="post-goal">What should this post do? <span class="help">Optional</span>
+            <input type="text" id="post-goal" maxlength="220" placeholder="e.g. Help new managers delegate with confidence">
+          </label>
+          <div class="actions"><button class="primary">Build my outline</button></div>
+          <p class="help">Your notes stay on this page until you close or reload it. Copy your outline to keep it.</p>
+        </form>
+      </div>
+    </div>
+    <details class="sample">
+      <summary>See a completed sample</summary>
+      <div class="sample-body">
+        <p><strong>Topic:</strong> Remote Work<br><strong>My moment:</strong> The morning two teammates both thought someone else was sending the client update<br><strong>Wheel lens:</strong> Tell me</p>
+        <p class="help">Fictional example</p>
+        <h2>What I’d put in the three fields</h2>
+        <dl>
+          <dt>What happened?</dt>
+          <dd>At 9:12, the client asked when the update was coming. In Slack, “Update ready” meant the draft was ready to review. The teammate in the next time zone read it as ready to send. Neither had sent it.</dd>
+          <dt>What did you do and why?</dt>
+          <dd>I changed the handoff to say what was ready, who had the next action, and when it was due. That gave the next person enough information to act when I was offline.</dd>
+          <dt>What did you learn?</dt>
+          <dd>Before signing off, read the handoff as the person waking up to it. Can they tell what to do without asking you?</dd>
+        </dl>
+        <h2>The outline from The Story Lab</h2>
+        <div class="sample-outline">
+          <p><strong>The morning two teammates both thought someone else was sending the client update</strong><br>Remote Work · Tell me · Story post</p>
+          <p><strong>Angle:</strong> When did you notice your old way of working was causing friction?</p>
+          <p><strong>Post direction:</strong> Open at the turning point, then fill in what led up to it.</p>
+          <p><strong>Post goal:</strong> Give remote teams a handoff they can use across time zones.</p>
+          <p><strong>The scene:</strong> At 9:12, the client asked when the update was coming. In Slack, “Update ready” meant the draft was ready to review. The teammate in the next time zone read it as ready to send. Neither had sent it.</p>
+          <p><strong>The turning point:</strong> I changed the handoff to say what was ready, who had the next action, and when it was due. That gave the next person enough information to act when I was offline.</p>
+          <p><strong>The takeaway:</strong> Before signing off, read the handoff as the person waking up to it. Can they tell what to do without asking you?</p>
+        </div>
+        <h2>Finished post</h2>
+        <div class="sample-outline">
+          <p><strong>At 9:12, the client asked when we were sending the update. I thought we already had.</strong></p>
+          <p>The last message in Slack said “Update ready.” The person who wrote it meant the draft was ready to review. The teammate coming online in the next time zone read it as ready to send and assumed someone else was sending it.</p>
+          <p>We had a draft. We had a deadline. I had to scroll back through the thread to figure out whose turn it was.</p>
+          <p>Here’s what I’d write in Slack now.</p>
+          <p>“Client update is drafted. Priya, please review and send it by 10 a.m. Eastern. If the usage numbers still need a check, message the client with a new ETA.”</p>
+          <p>Before you sign off today, try this with one handoff. Read your message as the person opening it tomorrow. Can they tell what’s ready, what they own, and when to act? If they’d have to wait for you to come back online, add the missing line before you go.</p>
+        </div>
+      </div>
+    </details>
+    <section id="outline" class="outline" aria-labelledby="outline-title" hidden>
+      <h2 id="outline-title">Your story outline</h2>
+      <p class="help">Write from this outline in your own voice, or paste the AI prompt into the chat or project where you keep your stories and past posts. That gives your AI a better starting point for a draft that sounds like you.</p>
+      <textarea id="outline-text" aria-labelledby="outline-title" readonly></textarea>
+      <div class="actions">
+        <button id="hook-spin" type="button">Spin for 3 hooks</button>
+        <button id="copy" type="button">Copy outline</button>
+        <button id="copy-ai" type="button">Copy prompt to draft a post with AI</button>
+        <button class="primary" id="save-post" type="button">Add to weekly plan</button>
+        <span id="status" role="status"></span>
+      </div>
+      <fieldset id="hooks" hidden>
+        <legend>Pick a hook for your post</legend>
+        <p class="help">Write for a stranger scrolling LinkedIn. Keep the first line short and specific so they have a reason to click “See more” and get the value you’re sharing.</p>
+        <div id="hook-options" role="radiogroup" aria-label="Opening hook"></div>
+      </fieldset>
+    </section>
+    <section class="outline weekly" aria-labelledby="plan-title">
+      <h2 id="plan-title">Your weekly plan</h2>
+      <p>Save an outline, then go back to the wheel for your next pillar.</p>
+      <p id="plan-empty" class="help">Your saved story outlines will appear here.</p>
+      <div id="plan-posts"></div>
+      <div class="actions">
+        <button id="copy-all-outlines" type="button" hidden>Copy all outlines</button>
+        <button id="copy-plan" class="primary" type="button" hidden>Copy weekly AI prompt</button>
+        <span id="plan-status" role="status"></span>
+      </div>
+      <p id="copy-plan-help" class="help" hidden><strong>Copy all outlines</strong> gets every saved outline. <strong>Copy weekly AI prompt</strong> takes posts marked Idea or Drafted and adds instructions for writing or revising them.</p>
+      <textarea id="copy-fallback" aria-label="Text to copy" readonly hidden></textarea>
+      <p id="storage-note" class="help">Your plan, post text, and status are saved in this browser.</p>
+    </section>
+  </section>
+  <template id="plan-item">
+    <article class="plan-item">
+      <h3></h3>
+      <p class="format"></p>
+      <details><summary>View outline</summary><pre></pre></details>
+      <label>Post draft <textarea rows="3" placeholder="Paste the finished post here to edit it or keep it with your plan."></textarea></label>
+      <div class="actions">
+        <label>Status <select><option>Idea</option><option>Drafted</option><option>Scheduled</option><option>Posted</option></select></label>
+        <button type="button" data-action="copy-post">Copy post text</button>
+        <button type="button" data-action="remove">Remove from plan</button>
+        <span role="status"></span>
+      </div>
+    </article>
+  </template>
+</main>
+<footer class="wrap">The Story Lab by Chidinma Durueke</footer>
+<script>
+const pillars = {
+  career: {
+    title: 'Tech / Cybersecurity',
+    moments: ['A risk I had to explain', 'A career move I almost talked myself out of', 'A review that changed my mind'],
+    questions: [
+      'When did you realize what was at stake for someone else?',
+      'What could someone actually see you doing in that moment?',
+      'What would you teach someone facing the same decision for the first time?',
+      'What changed in the decision or outcome? What can you point to?',
+      'What common advice about careers or risk did that moment make you question?',
+      'What judgment call went into the work before anyone saw the result?',
+      'What other part of your career taught you how to handle this?',
+      'What were you worried about saying out loud? What did that change?'
+    ]
+  },
+  systems: {
+    title: 'Systems / AI automation',
+    moments: ['A task I stopped doing by hand', 'An AI output I had to double-check', 'A workflow that broke at a handoff'],
+    questions: [
+      'What happened that made you realize the workflow needed to change?',
+      'What would a screen recording show at the point where the workflow changed?',
+      'Which step should someone understand before they automate it?',
+      'What changed in time, errors, or rework? What did you actually observe?',
+      'What part of this workflow would you deliberately leave to a person?',
+      'What exception or handoff did you have to account for?',
+      'Where else would the same system rule help? What makes it transferable?',
+      'How did the workflow affect what people had to remember or worry about?'
+    ]
+  },
+  custom: {
+    moments: ['A question people keep asking me', 'A time I changed my approach', 'A small win I almost overlooked'],
+    questions: [
+      'What was happening just before you realized this moment mattered?',
+      'What three details could you show so someone can see how it unfolded?',
+      'What did this moment teach you that someone interested in your pillar could try?',
+      'What was different before and after? What detail shows the change?',
+      'What common advice about your topic did this experience make you question?',
+      'What decision or piece of work happened before anyone saw the result?',
+      'What other experience helped you make sense of this one?',
+      'What did you feel in the moment, and how did that affect what you did?'
+    ]
+  },
+  marketing: {
+    title: 'Marketing / Content',
+    moments: ['A post that started a conversation', 'A message I rewrote after customer feedback', 'A campaign that surprised me'],
+    questions: [
+      'What did the audience say or do that changed your read of the situation?',
+      'Which two versions could you show side by side?',
+      'What could another creator try with their next post?',
+      'What response did you see, and how did you know the message contributed?',
+      'What common marketing advice did the result make you question?',
+      'What did you cut or test before the audience saw the final version?',
+      'Where else have you noticed people responding to the same kind of message?',
+      'What felt risky about sharing the message, and why did you share it anyway?'
+    ]
+  },
+  remote: {
+    title: 'Remote Work',
+    moments: ['A handoff across time zones', 'A meeting I replaced with a written update', 'A work-from-home boundary I had to set'],
+    questions: [
+      'When did you notice your old way of working was causing friction?',
+      'What would someone see in the update, calendar, or handoff you changed?',
+      'What step could another remote worker try during their next workday?',
+      'What changed in the replies, handoff, or time you got back?',
+      'What common advice about remote work did this experience make you question?',
+      'What did you have to agree on or explain before the change worked?',
+      'Where else has the same approach helped you work with people at a distance?',
+      'What did it feel like to speak up or make the change from a distance?'
+    ]
+  },
+  finance: {
+    title: 'Personal Finance',
+    moments: ['A purchase I chose to wait on', 'An expense I forgot to budget for', 'A money habit I changed'],
+    questions: [
+      'When did you realize there was a trade-off to make?',
+      'What did you compare or write down before making the decision?',
+      'What question helped you decide what mattered most to you?',
+      'What changed afterward that you would feel comfortable sharing?',
+      'What popular money rule felt too simple for your situation?',
+      'What had you already worked out before anyone saw the decision?',
+      'What earlier experience shaped how you thought about this choice?',
+      'What did you feel when you made the decision, and how did that affect it?'
+    ]
+  },
+  food: {
+    title: 'Food & Recipes',
+    moments: ['A recipe I changed with what was on hand', 'A dish that went wrong the first time', 'A meal I learned from someone else'],
+    questions: [
+      'What was happening in the kitchen when the recipe took a turn?',
+      'What three steps or textures would you show someone cooking along?',
+      'Which detail would you teach a first-time cook to look for?',
+      'What changed in the flavor, texture, or timing when you adjusted the recipe?',
+      'What piece of cooking advice did this dish make you reconsider?',
+      'What prep or workaround made the final dish possible?',
+      'What other dish, memory, or technique helped you understand this one?',
+      'What did making or sharing the dish bring up for you?'
+    ]
+  },
+  personal: {
+    title: 'Personal life / Motherhood',
+    moments: ['A small parenting moment that stayed with me', 'A routine I stopped trying to get right', 'A conversation that changed how I showed up'],
+    questions: [
+      'What did someone say or do that made the moment stick?',
+      'What three details would put someone there with you?',
+      'What small thing could someone try in the same situation?',
+      'What changed in your day or in the way you handled the next moment?',
+      'What expectation about how you should show up did this moment make you question?',
+      'What did you have to work through before anyone saw how you handled it?',
+      'What other experience helped you make sense of this one?',
+      'What did you feel in the moment, and how did that affect what you did?'
+    ]
+  }
+};
+const lenses = [
+  ['Tell me', 'Story post', 'Open at the turning point, then fill in what led up to it.', '#e3b9fc'],
+  ['Show me', 'Short video', 'Pick three things you could show in sequence.', '#deeb56'],
+  ['Teach me', 'How-to carousel', 'Turn what you learned into a step someone can try.', '#fc783f'],
+  ['Prove it', 'Mini case study', 'Lead with what changed, then explain what happened.', '#ff9fb2'],
+  ['Argue', 'Opinion post', 'Name the common advice and use your experience to explain where you differ.', '#4d7cfe'],
+  ['Behind the scenes', 'Process post', 'Show the choice or step people usually miss.', '#f5f8ec'],
+  ['Connect the dots', 'Lessons post', 'Link two experiences and name the principle they share.', '#deeb56'],
+  ['Make it human', 'Personal reflection', 'Show how you felt and how it shaped what you did.', '#fc783f']
+];
+
+const byId = id => document.getElementById(id);
+const wheel = byId('wheel-art');
+const spin = byId('spin');
+const notes = byId('notes');
+const custom = byId('own-moment');
+const customPillar = byId('custom-pillar');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const drafts = new Map();
+const noteFields = ['scene', 'choice', 'lesson', 'post-goal'];
+const planKey = 'storylab-weekly-plan-v1';
+let plan = [];
+let storageAvailable = true;
+let outlineBase = '';
+let hookRound = 0;
+let selectedHook = '';
+let pillar = 'career';
+let seed = 0;
+let angle = null;
+let rotation = 0;
+let activeLens = -1;
+
+wheel.innerHTML = lenses.map(([name, , , color], i) => {
+  const point = degrees => {
+    const radians = degrees * Math.PI / 180;
+    return [200 + 192 * Math.cos(radians), 200 + 192 * Math.sin(radians)].join(' ');
+  };
+  const words = name.toUpperCase();
+  const lines = words.length > 10 ? words.split(' ') : [words];
+  return `<g transform="rotate(${45 * i} 200 200)">
+    <path d="M200 200 L${point(-112.5)} A192 192 0 0 1 ${point(-67.5)} Z" fill="${color}" stroke="#1e1d21" stroke-width="5"/>
+    <text x="200" y="75" fill="#1e1d21" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="15">${lines.map((line, index) => `<tspan x="200" dy="${index === 0 ? 0 : 17}">${line}</tspan>`).join('')}</text>
+  </g>`;
+}).join('');
+
+function hideOutline() {
+  byId('outline').hidden = true;
+  byId('status').textContent = '';
+  byId('hooks').hidden = true;
+  hookRound = 0;
+  selectedHook = '';
+}
+
+function clearAngle() {
+  angle = null;
+  byId('lens-name').textContent = '3 · Spin for a story lens';
+  byId('lens-name').classList.remove('lens');
+  byId('lens-name').style.background = '';
+  byId('result-moment').hidden = true;
+  byId('question').textContent = 'The wheel gives you a question and a format for the moment you picked.';
+  byId('format').hidden = true;
+  notes.hidden = true;
+  hideOutline();
+}
+
+function showMoments() {
+  byId('moments').innerHTML = pillars[pillar].moments.map((moment, index) =>
+    `<label class="choice"><input type="radio" name="moment" value="${index}" ${index === seed ? 'checked' : ''}><span>${moment}</span></label>`
+  ).join('');
+}
+
+byId('pillars').addEventListener('change', event => {
+  pillar = event.target.value;
+  const usingCustomPillar = pillar === 'custom';
+  byId('custom-pillar-field').hidden = !usingCustomPillar;
+  if (usingCustomPillar) customPillar.focus();
+  seed = 0;
+  custom.value = '';
+  showMoments();
+  clearAngle();
+});
+
+customPillar.addEventListener('input', clearAngle);
+
+byId('moments').addEventListener('change', event => {
+  seed = Number(event.target.value);
+  custom.value = '';
+  clearAngle();
+});
+
+custom.addEventListener('input', () => {
+  byId('moments').querySelectorAll('input').forEach((input, index) => {
+    input.checked = !custom.value.trim() && index === seed;
+  });
+  clearAngle();
+});
+
+spin.addEventListener('click', () => {
+  if (spin.getAttribute('aria-disabled') === 'true') return;
+  const selectedPillar = pillars[pillar];
+  const pillarTitle = selectedPillar.title || customPillar.value.trim();
+  if (!pillarTitle) {
+    customPillar.value = '';
+    customPillar.reportValidity();
+    return;
+  }
+  const moment = custom.value.trim() || selectedPillar.moments[seed];
+  const key = JSON.stringify([pillar, pillarTitle.toLowerCase(), moment]);
+  const next = activeLens < 0
+    ? Math.floor(Math.random() * lenses.length)
+    : (activeLens + 1 + Math.floor(Math.random() * (lenses.length - 1))) % lenses.length;
+  const target = -next * 45;
+  rotation += ((target - rotation) % 360 + 360) % 360 + (reducedMotion.matches ? 0 : 720);
+  wheel.style.transform = `rotate(${rotation}deg)`;
+  spin.setAttribute('aria-disabled', 'true');
+  spin.textContent = '…';
+  const controls = document.querySelectorAll('.lab fieldset');
+  controls.forEach(fieldset => { fieldset.disabled = true; });
+  clearAngle();
+
+  setTimeout(() => {
+    activeLens = next;
+    const [name, format, direction, color] = lenses[next];
+    angle = {key, moment, pillar: pillarTitle, name, format, direction, question: selectedPillar.questions[next]};
+    byId('lens-name').textContent = name;
+    byId('lens-name').classList.add('lens');
+    byId('lens-name').style.background = color;
+    byId('result-moment').textContent = pillar === 'custom' ? pillarTitle + ' · ' + moment : moment;
+    byId('result-moment').hidden = false;
+    byId('question').textContent = angle.question;
+    byId('format').textContent = format + ' · ' + direction;
+    byId('format').hidden = false;
+    const draft = drafts.get(key) || {};
+    for (const field of noteFields) byId(field).value = draft[field] || '';
+    notes.hidden = false;
+    controls.forEach(fieldset => { fieldset.disabled = false; });
+    spin.textContent = 'Spin';
+    spin.removeAttribute('aria-disabled');
+  }, reducedMotion.matches ? 0 : 1470);
+});
+
+notes.addEventListener('input', () => {
+  const draft = Object.fromEntries(noteFields.map(field => [field, byId(field).value]));
+  drafts.set(angle.key, draft);
+  hideOutline();
+});
+
+notes.addEventListener('submit', event => {
+  event.preventDefault();
+  const scene = byId('scene');
+  if (!scene.value.trim()) {
+    scene.value = '';
+    scene.reportValidity();
+    return;
+  }
+  outlineBase = [
+    angle.moment,
+    angle.pillar + ' · ' + angle.name + ' · ' + angle.format,
+    '',
+    'Angle: ' + angle.question,
+    'Post direction: ' + angle.direction,
+    'Post goal: ' + (byId('post-goal').value.trim() || 'Share a useful lesson from this experience.'),
+    '',
+    'The scene: ' + scene.value.trim(),
+    'The turning point: ' + (byId('choice').value.trim() || '[What did you do and why?]'),
+    'The takeaway: ' + (byId('lesson').value.trim() || '[What changed or what would you do next time?]')
+  ].join('\n');
+  hideOutline();
+  updateOutline();
+  byId('outline').hidden = false;
+  byId('outline-text').focus();
+});
+
+function updateOutline() {
+  byId('outline-text').value = selectedHook ? outlineBase + '\n\nOpening hook: ' + selectedHook : outlineBase;
+}
+
+const hookSentences = typeof Intl.Segmenter === 'function'
+  ? new Intl.Segmenter('en', {granularity: 'sentence'})
+  : null;
+
+function hookLine(field) {
+  const text = byId(field).value.trim().replace(/\s+/g, ' ');
+  const sentence = hookSentences
+    ? hookSentences.segment(text)[Symbol.iterator]().next().value?.segment.trim() || ''
+    : text;
+  const lead = sentence.split(/[:;]| [–—] /, 1)[0];
+  return sentence.length > 105 && lead.length >= 24 && lead.length <= 105
+    ? lead.replace(/[.!?]+$/, '') + '.'
+    : sentence;
+}
+
+byId('hook-spin').addEventListener('click', () => {
+  const scene = hookLine('scene');
+  const decision = hookLine('choice');
+  const takeaway = hookLine('lesson');
+  const moment = angle.moment;
+  const options = [
+    [
+      scene + '\n' + (takeaway ? 'Here’s what I’d look for next time.' : 'Here’s where things changed.'),
+      (decision || moment) + '\nHere’s what led to it.',
+      (takeaway || moment) + '\n' + scene
+    ],
+    [
+      (decision || scene) + '\nHere’s the moment that made me rethink my approach.',
+      scene + '\n' + (decision || 'Here’s the detail I almost missed.'),
+      (takeaway || moment) + '\nHere’s the experience behind that advice.'
+    ]
+  ];
+  byId('hook-options').replaceChildren(...options[hookRound % options.length].map(hook => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'opening-hook';
+    input.checked = hook === selectedHook;
+    input.addEventListener('change', () => {
+      selectedHook = hook;
+      updateOutline();
+    });
+    const text = document.createElement('span');
+    text.textContent = hook;
+    label.append(input, text);
+    return label;
+  }));
+  hookRound += 1;
+  byId('hooks').hidden = false;
+  byId('hook-options').querySelector('input').focus();
+});
+
+function aiPrompt(outlines) {
+  const instruction = outlines.length === 1
+    ? 'Turn this outline into one complete, ready-to-edit personal-brand post.'
+    : 'Turn these outlines into a week of complete, ready-to-edit personal-brand posts. Keep their order and label each draft with its pillar.';
+  return [
+    instruction,
+    'Use LinkedIn as the default platform unless I name another. Honor each proposed format: for a carousel, write the slide copy and caption; for a video, write the script and caption.',
+    'Use the post goal to shape what the reader should learn or do. Write for a stranger scrolling LinkedIn. Lead with a specific consequence, tension, or useful promise that gives them a reason to click See more. Adapt any selected hook to the story and keep the first line brief and clear on its own. Promise only what the post delivers. Connect the scene, the decision, and the takeaway. Give the reader a specific insight or action they can use. Close naturally. Use my writing samples, voice notes, and relevant story context already available in this chat or project. If you need a better feel for my voice, ask me for a short sample.',
+    'Use the facts and details I provide. Let the takeaway follow from what actually happened. Keep any example or next step specific enough to use. If the story does not support the proposed lesson or hook, flag the gap and draft around what the story does support. Return the full post copy.',
+    ...outlines
+  ].join('\n\n');
+}
+
+async function copyText(text, status, fallback, message) {
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = message;
+  } catch {
+    fallback.hidden = false;
+    fallback.value = text;
+    fallback.focus();
+    fallback.select();
+    status.textContent = 'Text selected. Use your device’s Copy command.';
+  }
+}
+
+byId('copy').addEventListener('click', () =>
+  copyText(byId('outline-text').value, byId('status'), byId('outline-text'), 'Outline copied.'));
+
+byId('copy-ai').addEventListener('click', () =>
+  copyText(aiPrompt([byId('outline-text').value]), byId('status'), byId('copy-fallback'), 'AI prompt copied. Paste it into your AI tool.'));
+
+function savePlan() {
+  try {
+    localStorage.setItem(planKey, JSON.stringify(plan));
+  } catch {
+    storageAvailable = false;
+  }
+  byId('storage-note').textContent = storageAvailable
+    ? 'Your plan, post text, and status are saved in this browser.'
+    : 'Browser storage is unavailable. Copy your work before leaving this page.';
+}
+
+function renderPlan() {
+  const posts = byId('plan-posts');
+  posts.replaceChildren(...plan.map(entry => {
+    const item = byId('plan-item').content.firstElementChild.cloneNode(true);
+    item.querySelector('h3').textContent = entry.moment;
+    item.querySelector('.format').textContent = entry.pillar;
+    item.querySelector('pre').textContent = entry.outline;
+    const post = item.querySelector('textarea');
+    const status = item.querySelector('select');
+    const copy = item.querySelector('[data-action="copy-post"]');
+    post.value = entry.post;
+    status.value = entry.status;
+    copy.disabled = !entry.post.trim();
+    post.addEventListener('input', () => {
+      entry.post = post.value;
+      copy.disabled = !entry.post.trim();
+      savePlan();
+    });
+    status.addEventListener('change', () => {
+      entry.status = status.value;
+      savePlan();
+    });
+    copy.addEventListener('click', () => copyText(post.value, item.querySelector('[role="status"]'), post, 'Post copied.'));
+    item.querySelector('[data-action="remove"]').addEventListener('click', () => {
+      plan = plan.filter(post => post !== entry);
+      savePlan();
+      renderPlan();
+      byId('plan-status').textContent = 'Removed from the weekly plan.';
+    });
+    return item;
+  }));
+  byId('plan-empty').hidden = plan.length > 0;
+  byId('copy-plan').hidden = plan.length === 0;
+  byId('copy-all-outlines').hidden = plan.length === 0;
+  byId('copy-plan-help').hidden = plan.length === 0;
+}
+
+byId('save-post').addEventListener('click', () => {
+  const outline = byId('outline-text').value;
+  const existing = plan.find(entry => entry.outline === outline);
+  if (existing) {
+    byId('status').textContent = 'This outline is already in your weekly plan.';
+    return;
+  }
+  plan.push({moment: angle.moment, pillar: angle.pillar, outline, post: '', status: 'Idea'});
+  savePlan();
+  renderPlan();
+  byId('status').textContent = 'Added to your weekly plan. Pick your next pillar when you’re ready.';
+});
+
+byId('copy-all-outlines').addEventListener('click', () => {
+  const outlines = plan.map((entry, index) => `Outline ${index + 1}\n${entry.outline}`).join('\n\n');
+  copyText(outlines, byId('plan-status'), byId('copy-fallback'), 'All outlines copied.');
+});
+
+byId('copy-plan').addEventListener('click', () => {
+  const toDraft = plan.filter(entry => entry.status === 'Idea' || entry.status === 'Drafted');
+  if (!toDraft.length) {
+    byId('plan-status').textContent = 'All saved posts are scheduled or posted.';
+    return;
+  }
+  const prompt = aiPrompt(toDraft.map(entry =>
+    entry.post.trim() ? entry.outline + '\n\nRevise this existing draft: \n' + entry.post : entry.outline));
+  copyText(prompt, byId('plan-status'), byId('copy-fallback'), 'Weekly prompt copied. Paste it into your AI tool.');
+});
+
+try {
+  const saved = JSON.parse(localStorage.getItem(planKey) || '[]');
+  if (Array.isArray(saved)) plan = saved;
+} catch {
+  storageAvailable = false;
+  byId('storage-note').textContent = 'Browser storage is unavailable. Copy your work before leaving this page.';
+}
+renderPlan();
+
+showMoments();
+</script>
+</body>
+</html>
